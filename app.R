@@ -1,7 +1,10 @@
 library(shiny)
 
 generate_story <- function(noun, verb, adjective, adverb) {
-  if ("" %in% c(noun, verb, adjective, adverb)) return("")
+  if ("" %in% c(noun, verb, adjective, adverb)) {
+    cat("some strings are missing\n", file = stderr())
+    return("")
+  }
   glue::glue(
     "
     Once upon a time, there was a {adjective} {noun} who loved to
